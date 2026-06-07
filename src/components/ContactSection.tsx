@@ -5,25 +5,32 @@ import { SITE_CONFIG, SOCIAL_LINKS } from '../config/constants'
 
 const ContactSection: React.FC = () => {
   return (
-    <section id="contact" className="py-20 container mx-auto px-4">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="glass rounded-2xl p-10 md:p-16 max-w-3xl mx-auto text-center"
-      >
-        <h2 className="text-4xl md:text-5xl font-bold mb-4">
-          <span className="text-gradient">¿Hablamos?</span>
-        </h2>
-        <p className="text-foreground/70 text-lg mb-8 max-w-xl mx-auto">
+    <section id="contact" className="border-b-[3px] border-ink bg-coral text-cloud">
+      <div className="container mx-auto px-4 py-16 md:py-24 text-center">
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="font-display uppercase text-5xl md:text-7xl leading-none mb-6"
+        >
+          ¿Hablamos?
+        </motion.h2>
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="font-medium text-lg max-w-xl mx-auto mb-10"
+        >
           Estoy abierto a prácticas, mi primer empleo como desarrollador o cualquier
           proyecto interesante. Escríbeme y te respondo.
-        </p>
+        </motion.p>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
+        <div className="flex flex-wrap gap-4 justify-center mb-8">
           <a
             href={SOCIAL_LINKS.email}
-            className="px-8 py-4 bg-accent text-white rounded-lg font-semibold hover:bg-accent/90 transition-all hover:scale-105 flex items-center gap-2"
+            className="flex items-center gap-2 font-bold uppercase text-sm px-6 py-4 bg-accent text-ink
+                       brutal-border shadow-[5px_5px_0_#0e0e0e]
+                       hover:translate-x-[5px] hover:translate-y-[5px] hover:shadow-none transition-all"
           >
             <Mail size={18} /> {SITE_CONFIG.email}
           </a>
@@ -31,16 +38,18 @@ const ContactSection: React.FC = () => {
             href={SOCIAL_LINKS.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-8 py-4 glass rounded-lg font-semibold hover:bg-white/20 transition-all flex items-center gap-2"
+            className="flex items-center gap-2 font-bold uppercase text-sm px-6 py-4 bg-cloud text-ink
+                       brutal-border shadow-[5px_5px_0_#0e0e0e]
+                       hover:translate-x-[5px] hover:translate-y-[5px] hover:shadow-none transition-all"
           >
             <Github size={18} /> GitHub
           </a>
         </div>
 
-        <p className="text-sm text-foreground/50 flex items-center justify-center gap-2">
+        <p className="text-sm font-bold uppercase flex items-center justify-center gap-2">
           <MapPin size={14} /> {SITE_CONFIG.location}
         </p>
-      </motion.div>
+      </div>
     </section>
   )
 }

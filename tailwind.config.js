@@ -4,32 +4,29 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
-  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        background: '#0a0a0a',
-        foreground: '#ffffff',
-        accent: '#6366f1',
-        highlight: '#22d3ee',
+        paper: '#f4f1ea',
+        ink: '#0e0e0e',
+        accent: '#c8ff00',
+        coral: '#ff5a3c',
+        cloud: '#ffffff',
+      },
+      fontFamily: {
+        display: ['"Archivo Black"', 'system-ui', 'sans-serif'],
+        sans: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+      },
+      boxShadow: {
+        brutal: '5px 5px 0 #0e0e0e',
+        'brutal-lg': '8px 8px 0 #0e0e0e',
+        'brutal-accent': '5px 5px 0 #c8ff00',
       },
       animation: {
-        'typewriter': 'typewriter 3s steps(40) 1s forwards',
         'fade-in': 'fadeIn 0.5s ease-in',
-        'slide-up': 'slideUp 0.5s ease-out',
       },
       keyframes: {
-        typewriter: {
-          'to': { left: '100%' }
-        },
-        fadeIn: {
-          'from': { opacity: '0' },
-          'to': { opacity: '1' }
-        },
-        slideUp: {
-          'from': { transform: 'translateY(20px)', opacity: '0' },
-          'to': { transform: 'translateY(0)', opacity: '1' }
-        }
+        fadeIn: { from: { opacity: '0' }, to: { opacity: '1' } },
       },
     },
   },

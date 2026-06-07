@@ -11,70 +11,81 @@ const iconFor = (type: TimelineEntry['type']) => {
 
 const AboutSection: React.FC = () => {
   return (
-    <section id="about" className="py-20 container mx-auto px-4">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="text-center mb-12"
-      >
-        <h2 className="text-4xl md:text-5xl font-bold mb-4">
-          <span className="text-gradient">Sobre Mí</span>
-        </h2>
-        <p className="text-foreground/70 text-lg max-w-2xl mx-auto">
-          Mi trayectoria y mi forma de trabajar
-        </p>
-      </motion.div>
-
-      <div className="max-w-3xl mx-auto">
-        {/* Bio */}
+    <section id="about" className="border-b-[3px] border-ink">
+      <div className="container mx-auto px-4 py-16 md:py-20">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="glass rounded-xl p-8 mb-12"
+          className="mb-10"
         >
-          <p className="text-foreground/80 leading-relaxed mb-4">
-            Soy Isaac, estudiante de Desarrollo de Aplicaciones Web (DAW) con un perfil
-            full-stack y un fuerte interés por la IA aplicada. Me gusta construir cosas
-            reales de principio a fin: desde una red social con Next.js hasta un asistente
-            de voz en Python o una herramienta de análisis financiero.
-          </p>
-          <p className="text-foreground/80 leading-relaxed">
-            Soy autodidacta, constante y resolutivo. Aprendo rápido y disfruto entendiendo
-            cómo funcionan las cosas por dentro, cuidando tanto el código como la experiencia
-            de usuario. Busco prácticas o mi primer empleo para seguir creciendo en equipo.
-          </p>
+          <div className="font-bold uppercase tracking-[0.2em] text-sm text-coral mb-2">
+            // Sobre mí
+          </div>
+          <h2 className="font-display uppercase text-4xl md:text-6xl leading-none">
+            Trayectoria
+          </h2>
         </motion.div>
 
-        {/* Timeline */}
-        <div className="relative">
-          <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-accent via-highlight to-accent" />
+        <div className="grid lg:grid-cols-2 gap-6">
+          {/* Bio */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="border-[3px] border-ink shadow-brutal bg-ink text-paper p-8 flex flex-col"
+          >
+            <p className="font-medium leading-relaxed mb-4">
+              Soy Isaac, estudiante de Desarrollo de Aplicaciones Web (DAW) con perfil
+              full-stack y un fuerte interés por la IA aplicada. Me gusta construir cosas
+              reales de principio a fin: desde una red social con Next.js hasta un asistente
+              de voz en Python.
+            </p>
+            <p className="font-medium leading-relaxed text-paper/80">
+              Autodidacta, constante y resolutivo. Aprendo rápido y cuido tanto el código
+              como la experiencia de usuario. Busco prácticas o mi primer empleo para seguir
+              creciendo en equipo.
+            </p>
 
-          <div className="space-y-8">
+            <div className="grid grid-cols-3 gap-3 mt-auto pt-8">
+              {[
+                { n: '6+', l: 'Proyectos' },
+                { n: '15+', l: 'Tecnologías' },
+                { n: 'DAW', l: '2º curso 26/27' },
+              ].map((s) => (
+                <div key={s.l} className="border-2 border-paper/30 p-3 text-center">
+                  <div className="font-display text-2xl text-accent leading-none">{s.n}</div>
+                  <div className="text-[11px] font-bold uppercase text-paper/70 mt-1">
+                    {s.l}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Timeline */}
+          <div className="flex flex-col gap-6">
             {TIMELINE.map((item, index) => (
               <motion.div
                 key={item.id}
-                initial={{ opacity: 0, x: -20 }}
+                initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="relative pl-20"
+                transition={{ delay: index * 0.08 }}
+                className="brutal-card p-5 flex gap-4"
               >
-                <div className="absolute left-6 top-2 w-4 h-4 rounded-full bg-accent border-4 border-background shadow-lg" />
-
-                <div className="glass rounded-xl p-6 hover:bg-white/15 transition-all">
-                  <div className="flex items-start gap-4 mb-3">
-                    <div className="p-2 rounded-lg bg-accent/20 text-accent">
-                      {iconFor(item.type)}
-                    </div>
-                    <div className="flex-1">
-                      <h3 className="text-xl font-bold mb-1">{item.title}</h3>
-                      <p className="text-accent font-semibold mb-2">{item.organization}</p>
-                      <p className="text-sm text-foreground/60 mb-3">{item.period}</p>
-                      <p className="text-foreground/70">{item.description}</p>
-                    </div>
-                  </div>
+                <div className="shrink-0 w-11 h-11 brutal-border bg-accent flex items-center justify-center">
+                  {iconFor(item.type)}
+                </div>
+                <div>
+                  <h3 className="font-display uppercase text-base leading-tight">
+                    {item.title}
+                  </h3>
+                  <p className="font-bold text-coral text-sm">{item.organization}</p>
+                  <p className="text-xs font-bold uppercase text-ink/50 mb-2">
+                    {item.period}
+                  </p>
+                  <p className="text-sm font-medium">{item.description}</p>
                 </div>
               </motion.div>
             ))}

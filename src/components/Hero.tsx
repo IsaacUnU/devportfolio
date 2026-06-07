@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react'
+import React from 'react'
 import { motion } from 'framer-motion'
-import { ArrowDown, Github, Mail } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { SITE_CONFIG, SOCIAL_LINKS } from '../config/constants'
 
 interface HeroProps {
@@ -8,120 +8,86 @@ interface HeroProps {
 }
 
 const Hero: React.FC<HeroProps> = ({ onScrollDown }) => {
-  const roles = SITE_CONFIG.roles
-  const [displayedText, setDisplayedText] = useState('')
-  const [roleIndex, setRoleIndex] = useState(0)
-  const [deleting, setDeleting] = useState(false)
-
-  // Efecto máquina de escribir que rota entre varios roles
-  useEffect(() => {
-    const current = roles[roleIndex]
-    const speed = deleting ? 40 : 90
-
-    const timeout = setTimeout(() => {
-      if (!deleting) {
-        setDisplayedText(current.slice(0, displayedText.length + 1))
-        if (displayedText.length + 1 === current.length) {
-          setTimeout(() => setDeleting(true), 1400)
-        }
-      } else {
-        setDisplayedText(current.slice(0, displayedText.length - 1))
-        if (displayedText.length === 0) {
-          setDeleting(false)
-          setRoleIndex((i) => (i + 1) % roles.length)
-        }
-      }
-    }, speed)
-
-    return () => clearTimeout(timeout)
-  }, [displayedText, deleting, roleIndex, roles])
-
   return (
-    <section className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
-      {/* Background Effects */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-highlight/20 rounded-full blur-3xl animate-pulse" />
-      </div>
+    <section className="border-b-[3px] border-ink">
+      <div className="container mx-auto px-4 py-16 md:py-24">
+        <motion.span
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="inline-block bg-ink text-accent font-bold uppercase tracking-wide text-xs md:text-sm px-3 py-1.5"
+        >
+          {SITE_CONFIG.location} · Disponible para prácticas
+        </motion.span>
 
-      <div className="container mx-auto px-4 text-center relative z-10">
-        <motion.div
+        <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ delay: 0.05 }}
+          className="font-display uppercase leading-[0.9] tracking-tight mt-5 mb-3
+                     text-[clamp(3rem,11vw,8rem)]"
         >
-          <motion.span
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            className="inline-block mb-4 px-4 py-1.5 rounded-full glass text-sm text-foreground/70"
-          >
-            📍 {SITE_CONFIG.location}
-          </motion.span>
+          Isaac <span className="bg-accent px-2">López</span>{' '}
+          <span className="text-stroke">Tur</span>
+        </motion.h1>
 
-          <h1 className="text-5xl md:text-7xl font-bold mb-6">
-            <span className="text-foreground">Hola, soy </span>
-            <span className="text-gradient">Isaac López</span>
-          </h1>
-
-          <div className="h-12 md:h-16 flex items-center justify-center mb-8">
-            <h2 className="text-2xl md:text-4xl font-semibold text-foreground/90">
-              {displayedText}
-              <span className="animate-pulse text-accent">|</span>
-            </h2>
-          </div>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.8, duration: 0.6 }}
-            className="text-lg md:text-xl text-foreground/70 max-w-2xl mx-auto mb-12"
-          >
-            Construyo aplicaciones web full-stack con React y Next.js, y exploro la
-            IA aplicada con Python y modelos de lenguaje. Estudiante de DAW en busca
-            de prácticas o primer empleo como desarrollador.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.1, duration: 0.6 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-          >
-            <a
-              href="#projects"
-              className="px-8 py-4 bg-accent text-white rounded-lg font-semibold hover:bg-accent/90 transition-all hover:scale-105"
-            >
-              Ver Proyectos
-            </a>
-            <a
-              href={SOCIAL_LINKS.email}
-              className="px-8 py-4 glass rounded-lg font-semibold hover:bg-white/20 transition-all flex items-center gap-2"
-            >
-              <Mail size={18} /> Contacto
-            </a>
-            <a
-              href={SOCIAL_LINKS.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-8 py-4 glass rounded-lg font-semibold hover:bg-white/20 transition-all flex items-center gap-2"
-            >
-              <Github size={18} /> GitHub
-            </a>
-          </motion.div>
-        </motion.div>
-
-        {/* Scroll Indicator */}
-        <motion.button
+        <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.6, duration: 0.6 }}
-          onClick={onScrollDown}
-          className="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce"
-          aria-label="Scroll down"
+          transition={{ delay: 0.15 }}
+          className="text-xl md:text-3xl font-bold uppercase"
         >
-          <ArrowDown size={24} className="text-foreground/60" />
-        </motion.button>
+          Desarrollador <span className="bg-coral text-cloud px-2">Full-Stack</span> &amp; IA
+        </motion.div>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.25 }}
+          className="max-w-xl text-base md:text-lg font-medium mt-6 mb-8"
+        >
+          Construyo aplicaciones web full-stack con React y Next.js y exploro la IA
+          aplicada con Python y modelos de lenguaje. Estudiante de DAW buscando
+          prácticas o mi primer empleo como desarrollador.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.35 }}
+          className="flex flex-wrap gap-4"
+        >
+          <a
+            href="#projects"
+            className="font-bold uppercase text-sm px-6 py-4 bg-accent brutal-border shadow-brutal
+                       hover:translate-x-[5px] hover:translate-y-[5px] hover:shadow-none transition-all
+                       flex items-center gap-2"
+          >
+            Ver proyectos <ArrowRight size={18} />
+          </a>
+          <a
+            href={SOCIAL_LINKS.email}
+            className="font-bold uppercase text-sm px-6 py-4 bg-paper brutal-border shadow-brutal
+                       hover:translate-x-[5px] hover:translate-y-[5px] hover:shadow-none transition-all"
+          >
+            Contacto
+          </a>
+          <a
+            href={SOCIAL_LINKS.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold uppercase text-sm px-6 py-4 bg-ink text-accent brutal-border shadow-brutal
+                       hover:translate-x-[5px] hover:translate-y-[5px] hover:shadow-none transition-all"
+          >
+            GitHub
+          </a>
+        </motion.div>
+
+        <button
+          onClick={onScrollDown}
+          className="mt-12 text-xs font-bold uppercase tracking-widest text-ink/50 hover:text-ink"
+        >
+          ↓ Scroll
+        </button>
       </div>
     </section>
   )

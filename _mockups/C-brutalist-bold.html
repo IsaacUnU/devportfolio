@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C · Brutalist Bold — Isaac López</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Archivo+Black&display=swap');
+  :root{--bg:#0e0e0e;--paper:#f4f1ea;--ink:#0e0e0e;--accent:#c8ff00;--coral:#ff5a3c;--line:#0e0e0e;}
+  *{margin:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:'Space Grotesk',sans-serif;line-height:1.45}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+  nav{border-bottom:3px solid var(--ink);position:sticky;top:0;background:var(--paper);z-index:20}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:'Archivo Black';font-size:20px}
+  nav a{color:var(--ink);text-decoration:none;margin-left:20px;font-weight:700;font-size:14px;text-transform:uppercase}
+  nav a:hover{background:var(--accent);padding:4px 6px}
+  /* hero */
+  .hero{padding:60px 0 40px;border-bottom:3px solid var(--ink)}
+  .tag-top{display:inline-block;background:var(--ink);color:var(--accent);font-weight:700;padding:6px 14px;text-transform:uppercase;font-size:13px;letter-spacing:1px}
+  h1{font-family:'Archivo Black';font-size:clamp(48px,11vw,128px);line-height:.92;letter-spacing:-2px;margin:18px 0 10px;text-transform:uppercase}
+  h1 .hl{background:var(--accent);padding:0 8px}
+  h1 .out{-webkit-text-stroke:2px var(--ink);color:transparent}
+  .role{font-size:clamp(18px,3vw,28px);font-weight:700;text-transform:uppercase}
+  .role b{background:var(--coral);color:#fff;padding:2px 8px}
+  .bio{max-width:560px;margin:20px 0 26px;font-size:16px;font-weight:500}
+  .cta a{text-decoration:none;font-weight:700;text-transform:uppercase;font-size:14px;display:inline-block;padding:14px 26px;margin-right:14px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+  .cta .p{background:var(--accent)}.cta .s{background:var(--paper)}
+  .cta a:active{transform:translate(5px,5px);box-shadow:none}
+  /* projects */
+  section{padding:50px 0}
+  .h2{font-family:'Archivo Black';font-size:clamp(28px,5vw,46px);text-transform:uppercase;margin-bottom:26px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0;border:3px solid var(--ink);border-bottom:none}
+  .card{border-bottom:3px solid var(--ink);border-right:3px solid var(--ink);padding:24px;background:var(--paper);transition:.15s}
+  .card:hover{background:var(--accent)}
+  .num{font-family:'Archivo Black';font-size:14px}
+  .card h3{font-family:'Archivo Black';font-size:24px;text-transform:uppercase;margin:6px 0 10px}
+  .card p{font-weight:500;font-size:14px;margin-bottom:14px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{border:2px solid var(--ink);font-weight:700;font-size:11px;text-transform:uppercase;padding:3px 8px}
+  footer{border-top:3px solid var(--ink);padding:26px 0;font-weight:700;text-transform:uppercase;font-size:13px;text-align:center}
+  @media(max-width:700px){h1{font-size:64px}}
+</style></head>
+<body>
+<nav><div class="wrap"><div class="logo">ISAAC L.T.</div>
+  <div><a href="#">Proyectos</a><a href="#">Skills</a><a href="#">Sobre mí</a><a href="#">Contacto</a></div></div></nav>
+
+<div class="wrap">
+  <div class="hero">
+    <span class="tag-top">Pedreguer · Disponible para prácticas</span>
+    <h1>ISAAC <span class="hl">LÓPEZ</span> <span class="out">TUR</span></h1>
+    <div class="role">Desarrollador <b>Full-Stack</b> &amp; IA</div>
+    <p class="bio">Construyo aplicaciones web full-stack con React y Next.js y exploro IA aplicada con Python y LLMs. Estudiante de DAW buscando mi primer empleo.</p>
+    <div class="cta"><a class="p" href="#">Ver proyectos →</a><a class="s" href="#">Contacto</a></div>
+  </div>
+
+  <section>
+    <div class="h2">Proyectos</div>
+    <div class="grid">
+      <div class="card"><div class="num">01 / DEVORA</div><h3>Devora</h3><p>Red social full-stack para devs: feed, clips, mensajería en tiempo real, tests E2E.</p><div class="tags"><span class="tag">Next.js 14</span><span class="tag">Prisma</span><span class="tag">Supabase</span></div></div>
+      <div class="card"><div class="num">02 / KIRA</div><h3>Kira</h3><p>Asistente de voz local-first con Gemini, wake word y memoria. +35 tests.</p><div class="tags"><span class="tag">Python</span><span class="tag">Gemini</span></div></div>
+      <div class="card"><div class="num">03 / INVERSIONIA</div><h3>InversionIA</h3><p>Análisis value investing: DCF, screener S&amp;P 500 y carteras.</p><div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span></div></div>
+      <div class="card"><div class="num">04 / SAASPILOT</div><h3>SaaSPilot</h3><p>Plataforma de reviews de SaaS con SEO programático.</p><div class="tags"><span class="tag">Next.js</span><span class="tag">SEO</span></div></div>
+      <div class="card"><div class="num">05 / ELUNE</div><h3>Elune</h3><p>App móvil multiplataforma para Google Play. Colaboración.</p><div class="tags"><span class="tag">Ionic</span><span class="tag">Angular</span></div></div>
+      <div class="card" style="background:var(--ink);color:var(--accent)"><div class="num">+ MÁS</div><h3>GitHub</h3><p style="color:var(--paper)">Todo mi código abierto en github.com/IsaacUnU</p><div class="tags"><span class="tag" style="border-color:var(--accent);color:var(--accent)">Ver repos →</span></div></div>
+    </div>
+  </section>
+</div>
+<footer>© 2026 Isaac López Tur — React + TypeScript</footer>
+</body></html>

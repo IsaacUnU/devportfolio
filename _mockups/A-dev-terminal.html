@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A · Dev Terminal — Isaac López</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Inter:wght@400;600;800&display=swap');
+  :root{--bg:#070a0d;--panel:#0d1117;--line:#1f2630;--txt:#c9d1d9;--dim:#7d8893;--green:#3fb950;--cyan:#39d0d8;}
+  *{margin:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--txt);font-family:'JetBrains Mono',monospace;line-height:1.6;
+    background-image:radial-gradient(circle at 15% 10%,rgba(57,208,216,.08),transparent 40%),radial-gradient(circle at 85% 90%,rgba(63,185,80,.08),transparent 40%);}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:rgba(7,10,13,.7);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{color:var(--green);font-weight:800}.logo b{color:var(--cyan)}
+  nav a{color:var(--dim);text-decoration:none;margin-left:22px;font-size:14px}nav a:hover{color:var(--cyan)}
+  /* hero */
+  .hero{padding:90px 0 60px}
+  .term{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .bar{display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:center}
+  .dot{width:12px;height:12px;border-radius:50%}.r{background:#ff5f56}.y{background:#ffbd2e}.g{background:#27c93f}
+  .bar span{margin-left:10px;color:var(--dim);font-size:12px}
+  .term .body{padding:28px 28px 34px}
+  .prompt{color:var(--green);font-size:14px}.prompt::before{content:"$ ";color:var(--cyan)}
+  h1{font-size:clamp(34px,6vw,62px);font-weight:800;color:#fff;margin:14px 0 6px;letter-spacing:-1px}
+  .role{font-size:clamp(18px,3vw,26px);color:var(--cyan);font-weight:600}
+  .role .cur{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+  p.bio{color:var(--dim);max-width:640px;margin:18px 0 24px;font-size:15px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+  .badge{border:1px solid var(--line);background:#0a0e13;color:var(--txt);padding:5px 12px;border-radius:6px;font-size:12px}
+  .cta a{display:inline-block;text-decoration:none;font-weight:600;font-size:14px;margin-right:12px;padding:12px 22px;border-radius:8px}
+  .cta .p{background:linear-gradient(90deg,var(--green),var(--cyan));color:#04210f}
+  .cta .s{border:1px solid var(--line);color:var(--txt)}
+  /* projects */
+  section.proj{padding:60px 0}
+  .h2{font-size:13px;color:var(--cyan);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+  .h2b{font-size:28px;color:#fff;font-weight:800;margin-bottom:28px;font-family:Inter,sans-serif}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;transition:.2s}
+  .card:hover{border-color:var(--cyan);transform:translateY(-4px)}
+  .card .file{color:var(--dim);font-size:12px;margin-bottom:10px}.card .file::before{content:"~/";color:var(--green)}
+  .card h3{color:#fff;font-size:18px;margin-bottom:8px;font-family:Inter,sans-serif}
+  .card p{color:var(--dim);font-size:13px;margin-bottom:14px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:11px;color:var(--green);background:rgba(63,185,80,.1);padding:3px 9px;border-radius:20px}
+  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--dim);font-size:13px;text-align:center;margin-top:40px}
+</style></head>
+<body>
+<nav><div class="wrap"><div class="logo">isaac<b>@</b>dev:~</div>
+  <div><a href="#">Proyectos</a><a href="#">Skills</a><a href="#">Sobre mí</a><a href="#">Contacto</a></div></div></nav>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="term">
+      <div class="bar"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i><span>isaac@portfolio — zsh</span></div>
+      <div class="body">
+        <div class="prompt">whoami</div>
+        <h1>Isaac López Tur</h1>
+        <div class="role">Desarrollador Full-Stack &amp; IA<span class="cur">▋</span></div>
+        <p class="bio">Construyo aplicaciones web full-stack con React y Next.js y exploro IA aplicada con Python y LLMs. Estudiante de DAW buscando prácticas o primer empleo.</p>
+        <div class="badges">
+          <span class="badge">TypeScript</span><span class="badge">React</span><span class="badge">Next.js</span>
+          <span class="badge">Python</span><span class="badge">Node.js</span><span class="badge">PostgreSQL</span>
+        </div>
+        <div class="cta"><a class="p" href="#">./ver_proyectos</a><a class="s" href="#">cat contacto.txt</a></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="proj">
+    <div class="h2">// portfolio</div><div class="h2b">Proyectos destacados</div>
+    <div class="grid">
+      <div class="card"><div class="file">devora</div><h3>Devora</h3><p>Red social full-stack para devs: feed, clips, mensajería en tiempo real y tests E2E.</p><div class="tags"><span class="tag">Next.js 14</span><span class="tag">Prisma</span><span class="tag">Supabase</span></div></div>
+      <div class="card"><div class="file">kira</div><h3>Kira — Asistente de voz</h3><p>Asistente de escritorio local-first con wake word, memoria y Gemini. +35 tests.</p><div class="tags"><span class="tag">Python</span><span class="tag">Gemini</span><span class="tag">VAD</span></div></div>
+      <div class="card"><div class="file">inversion-ia</div><h3>InversionIA</h3><p>Análisis value investing: valor intrínseco DCF, screener S&amp;P 500 y carteras.</p><div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">pandas</span></div></div>
+    </div>
+  </section>
+</div>
+<footer>© 2026 Isaac López Tur — built with React + TypeScript</footer>
+</body></html>
