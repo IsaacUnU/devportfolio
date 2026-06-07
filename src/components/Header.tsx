@@ -21,8 +21,9 @@ const Header: React.FC = () => {
   const navLinks = [
     { path: '/', label: 'Inicio' },
     { path: '/#projects', label: 'Proyectos' },
+    { path: '/#skills', label: 'Skills' },
     { path: '/#about', label: 'Sobre mí' },
-    { path: '/blog', label: 'Blog' },
+    { path: '/#contact', label: 'Contacto' },
   ]
 
   return (
@@ -39,7 +40,7 @@ const Header: React.FC = () => {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="text-2xl font-bold text-gradient">
-            DevPortfolio
+            Isaac López
           </Link>
 
           {/* Desktop Navigation */}
